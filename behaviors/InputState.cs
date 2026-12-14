@@ -173,24 +173,24 @@ namespace f3
             // [RMS] cannot differentiate these right now...
             eDevice = InputDevice.Mouse | InputDevice.Gamepad;
 
-            var desktop = InputExtension.Get.DesktopInput;
+            IMouseAndKeyboardInputSource mouseAndKeyboard = InputExtension.Get.MouseAndKeyboard;
 
-            bShiftKeyDown = desktop.GetKey(KeyCode.LeftShift) || desktop.GetKey(KeyCode.RightShift);
-            bCtrlKeyDown = desktop.GetKey(KeyCode.LeftControl) || desktop.GetKey(KeyCode.RightControl);
-            bCmdKeyDown = desktop.GetKey(KeyCode.LeftCommand) || desktop.GetKey(KeyCode.RightCommand);
-            bAltKeyDown = desktop.GetKey(KeyCode.LeftAlt) || desktop.GetKey(KeyCode.LeftAlt);
+            bShiftKeyDown = mouseAndKeyboard.GetKey(KeyCode.LeftShift) || mouseAndKeyboard.GetKey(KeyCode.RightShift);
+            bCtrlKeyDown = mouseAndKeyboard.GetKey(KeyCode.LeftControl) || mouseAndKeyboard.GetKey(KeyCode.RightControl);
+            bCmdKeyDown = mouseAndKeyboard.GetKey(KeyCode.LeftCommand) || mouseAndKeyboard.GetKey(KeyCode.RightCommand);
+            bAltKeyDown = mouseAndKeyboard.GetKey(KeyCode.LeftAlt);
 
-            bLeftMousePressed = desktop.GetMouseButtonDown(0);
-            bLeftMouseDown = desktop.GetMouseButton(0);
-            bLeftMouseReleased = desktop.GetMouseButtonUp(0);
+            bLeftMousePressed = mouseAndKeyboard.GetMouseButtonDown(0);
+            bLeftMouseDown = mouseAndKeyboard.GetMouseButton(0);
+            bLeftMouseReleased = mouseAndKeyboard.GetMouseButtonUp(0);
 
-            bMiddleMousePressed = desktop.GetMouseButtonDown(2);
-            bMiddleMouseDown = desktop.GetMouseButton(2);
-            bMiddleMouseReleased = desktop.GetMouseButtonUp(2);
+            bMiddleMousePressed = mouseAndKeyboard.GetMouseButtonDown(2);
+            bMiddleMouseDown = mouseAndKeyboard.GetMouseButton(2);
+            bMiddleMouseReleased = mouseAndKeyboard.GetMouseButtonUp(2);
 
-            bRightMousePressed = desktop.GetMouseButtonDown(1);
-            bRightMouseDown = desktop.GetMouseButton(1);
-            bRightMouseReleased = desktop.GetMouseButtonUp(1);
+            bRightMousePressed = mouseAndKeyboard.GetMouseButtonDown(1);
+            bRightMouseDown = mouseAndKeyboard.GetMouseButton(1);
+            bRightMouseReleased = mouseAndKeyboard.GetMouseButtonUp(1);
 
             fMouseWheel = InputExtension.Get.Mouse.WheelDelta;
 
